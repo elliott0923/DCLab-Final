@@ -1,0 +1,1119 @@
+Analysis & Synthesis report for DE2_115
+Mon Jun 15 03:42:33 2026
+Quartus II 64-Bit Version 15.0.0 Build 145 04/22/2015 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state
+  9. State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state
+ 10. Registers Removed During Synthesis
+ 11. Removed Registers Triggering Further Register Optimizations
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for User Entity Instance: Debounce:key1_debounce
+ 16. Parameter Settings for User Entity Instance: Debounce:key2_debounce
+ 17. Parameter Settings for User Entity Instance: BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver
+ 18. Parameter Settings for User Entity Instance: StepperDrv8825:stepper_motor
+ 19. Parameter Settings for Inferred Entity Instance: BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0
+ 20. Parameter Settings for Inferred Entity Instance: BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1
+ 21. Port Connectivity Checks: "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer"
+ 22. Port Connectivity Checks: "BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver"
+ 23. Port Connectivity Checks: "Debounce:key2_debounce"
+ 24. Port Connectivity Checks: "Debounce:key1_debounce"
+ 25. Post-Synthesis Netlist Statistics for Top Partition
+ 26. Elapsed Time Per Partition
+ 27. Analysis & Synthesis Messages
+ 28. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2015 Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus II License Agreement,
+the Altera MegaCore Function License Agreement, or other 
+applicable license agreement, including, without limitation, 
+that your use is for the sole purpose of programming logic 
+devices manufactured by Altera and sold by Altera or its 
+authorized distributors.  Please refer to the applicable 
+agreement for further details.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Jun 15 03:42:33 2026       ;
+; Quartus II 64-Bit Version          ; 15.0.0 Build 145 04/22/2015 SJ Full Version ;
+; Revision Name                      ; DE2_115                                     ;
+; Top-level Entity Name              ; DE2_115                                     ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 5,757                                       ;
+;     Total combinational functions  ; 4,780                                       ;
+;     Dedicated logic registers      ; 1,801                                       ;
+; Total registers                    ; 1801                                        ;
+; Total pins                         ; 480                                         ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                                      ; DE2_115            ; DE2_115            ;
+; Family name                                                                ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                                      ; On                 ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-8         ; < 0.1%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                     ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                 ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------+---------+
+; DE2_115.sv                       ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/DE2_115.sv                 ;         ;
+; Debounce.sv                      ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/Debounce.sv                ;         ;
+; BullpenMapRom.sv                 ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/BullpenMapRom.sv           ;         ;
+; BullpenSramMapStore.sv           ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/BullpenSramMapStore.sv     ;         ;
+; VgaSync.sv                       ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/VgaSync.sv                 ;         ;
+; BullpenVgaRenderer.sv            ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/BullpenVgaRenderer.sv      ;         ;
+; BullpenFpgaCore.sv               ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/BullpenFpgaCore.sv         ;         ;
+; StepperDrv8825.sv                ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/StepperDrv8825.sv          ;         ;
+; ../bullpen_masked_solver.v       ; yes             ; User Verilog HDL File        ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/bullpen_masked_solver.v            ;         ;
+; MousePointerCore.sv              ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/MousePointerCore.sv        ;         ;
+; MouseVgaCheckRenderer.sv         ; yes             ; User SystemVerilog HDL File  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/MouseVgaCheckRenderer.sv   ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/altera/15.0/quartus/libraries/megafunctions/lpm_divide.tdf                                ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/altera/15.0/quartus/libraries/megafunctions/abs_divider.inc                               ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/altera/15.0/quartus/libraries/megafunctions/sign_div_unsign.inc                           ;         ;
+; aglobal150.inc                   ; yes             ; Megafunction                 ; c:/altera/15.0/quartus/libraries/megafunctions/aglobal150.inc                                ;         ;
+; db/lpm_divide_uim.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/db/lpm_divide_uim.tdf      ;         ;
+; db/sign_div_unsign_mlh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/db/sign_div_unsign_mlh.tdf ;         ;
+; db/alt_u_div_07f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/db/alt_u_div_07f.tdf       ;         ;
+; db/add_sub_7pc.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/db/add_sub_7pc.tdf         ;         ;
+; db/add_sub_8pc.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/db/add_sub_8pc.tdf         ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 5,757          ;
+;                                             ;                ;
+; Total combinational functions               ; 4780           ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 3176           ;
+;     -- 3 input functions                    ; 792            ;
+;     -- <=2 input functions                  ; 812            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 4400           ;
+;     -- arithmetic mode                      ; 380            ;
+;                                             ;                ;
+; Total registers                             ; 1801           ;
+;     -- Dedicated logic registers            ; 1801           ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 480            ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 1781           ;
+; Total fan-out                               ; 24326          ;
+; Average fan-out                             ; 3.17           ;
++---------------------------------------------+----------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                         ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                   ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                               ; Library Name ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; |DE2_115                                     ; 4780 (151)        ; 1801 (29)    ; 0           ; 0            ; 0       ; 0         ; 480  ; 0            ; |DE2_115                                                                                                                                                          ; work         ;
+;    |BullpenFpgaCore:bullpen_core|            ; 4354 (107)        ; 1660 (505)   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core                                                                                                                             ; work         ;
+;       |BullpenSramMapStore:map_store|        ; 184 (184)         ; 431 (431)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store                                                                                               ; work         ;
+;       |BullpenVgaRenderer:renderer|          ; 722 (578)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer                                                                                                 ; work         ;
+;          |lpm_divide:Div0|                   ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0                                                                                 ; work         ;
+;             |lpm_divide_uim:auto_generated|  ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0|lpm_divide_uim:auto_generated                                                   ; work         ;
+;                |sign_div_unsign_mlh:divider| ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider                       ; work         ;
+;                   |alt_u_div_07f:divider|    ; 72 (72)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_07f:divider ; work         ;
+;          |lpm_divide:Div1|                   ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1                                                                                 ; work         ;
+;             |lpm_divide_uim:auto_generated|  ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1|lpm_divide_uim:auto_generated                                                   ; work         ;
+;                |sign_div_unsign_mlh:divider| ; 72 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider                       ; work         ;
+;                   |alt_u_div_07f:divider|    ; 72 (72)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_07f:divider ; work         ;
+;       |MaskedBullpenSolver:solver|           ; 3341 (3341)       ; 724 (724)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver                                                                                                  ; work         ;
+;    |Debounce:key1_debounce|                  ; 28 (28)           ; 21 (21)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|Debounce:key1_debounce                                                                                                                                   ; work         ;
+;    |Debounce:key2_debounce|                  ; 28 (28)           ; 21 (21)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|Debounce:key2_debounce                                                                                                                                   ; work         ;
+;    |MousePointerCore:mouse_core|             ; 38 (38)           ; 19 (19)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|MousePointerCore:mouse_core                                                                                                                              ; work         ;
+;    |MouseVgaCheckRenderer:mouse_renderer|    ; 93 (93)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|MouseVgaCheckRenderer:mouse_renderer                                                                                                                     ; work         ;
+;    |StepperDrv8825:stepper_motor|            ; 48 (48)           ; 31 (31)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|StepperDrv8825:stepper_motor                                                                                                                             ; work         ;
+;    |VgaSync:vga_sync|                        ; 40 (40)           ; 20 (20)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |DE2_115|VgaSync:vga_sync                                                                                                                                         ; work         ;
++----------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------+
+; State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state                              ;
++-------------------+--------------+-------------------+-------------+-----------------+---------------+--------------+
+; Name              ; state.S_DONE ; state.S_DFS_RETRY ; state.S_DFS ; state.S_PRECALC ; state.S_CLEAR ; state.S_IDLE ;
++-------------------+--------------+-------------------+-------------+-----------------+---------------+--------------+
+; state.S_IDLE      ; 0            ; 0                 ; 0           ; 0               ; 0             ; 0            ;
+; state.S_CLEAR     ; 0            ; 0                 ; 0           ; 0               ; 1             ; 1            ;
+; state.S_PRECALC   ; 0            ; 0                 ; 0           ; 1               ; 0             ; 1            ;
+; state.S_DFS       ; 0            ; 0                 ; 1           ; 0               ; 0             ; 1            ;
+; state.S_DFS_RETRY ; 0            ; 1                 ; 0           ; 0               ; 0             ; 1            ;
+; state.S_DONE      ; 1            ; 0                 ; 0           ; 0               ; 0             ; 1            ;
++-------------------+--------------+-------------------+-------------+-----------------+---------------+--------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state                                              ;
++--------------------+-------------------+------------------+-------------------+--------------------+--------------+--------------------+
+; Name               ; state.S_READ_DONE ; state.S_READ_CAP ; state.S_READ_HOLD ; state.S_READ_SETUP ; state.S_IDLE ; state.S_INIT_WRITE ;
++--------------------+-------------------+------------------+-------------------+--------------------+--------------+--------------------+
+; state.S_INIT_WRITE ; 0                 ; 0                ; 0                 ; 0                  ; 0            ; 0                  ;
+; state.S_IDLE       ; 0                 ; 0                ; 0                 ; 0                  ; 1            ; 1                  ;
+; state.S_READ_SETUP ; 0                 ; 0                ; 0                 ; 1                  ; 0            ; 1                  ;
+; state.S_READ_HOLD  ; 0                 ; 0                ; 1                 ; 0                  ; 0            ; 1                  ;
+; state.S_READ_CAP   ; 0                 ; 1                ; 0                 ; 0                  ; 0            ; 1                  ;
+; state.S_READ_DONE  ; 1                 ; 0                ; 0                 ; 0                  ; 0            ; 1                  ;
++--------------------+-------------------+------------------+-------------------+--------------------+--------------+--------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                   ;
++-------------------------------------------------------------------------------+------------------------------------------------------+
+; Register name                                                                 ; Reason for Removal                                   ;
++-------------------------------------------------------------------------------+------------------------------------------------------+
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_addr[7..19] ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|sram_dq_out[4..15] ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_lb_n        ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_ub_n        ; Stuck at VCC due to stuck port data_in               ;
+; mouse_report_dx[0,1]                                                          ; Stuck at GND due to stuck port data_in               ;
+; mouse_report_dy[0,1]                                                          ; Stuck at GND due to stuck port data_in               ;
+; MousePointerCore:mouse_core|o_left_down                                       ; Merged with MousePointerCore:mouse_core|left_prev    ;
+; MousePointerCore:mouse_core|o_mouse_x[0]                                      ; Merged with MousePointerCore:mouse_core|o_mouse_x[1] ;
+; mouse_report_dx[4..7]                                                         ; Merged with mouse_report_dx[3]                       ;
+; mouse_report_dy[4..7]                                                         ; Merged with mouse_report_dy[3]                       ;
+; MousePointerCore:mouse_core|o_mouse_y[0]                                      ; Merged with MousePointerCore:mouse_core|o_mouse_y[1] ;
+; MousePointerCore:mouse_core|o_mouse_y[9]                                      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|init_unsat            ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[0][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[1][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[2][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[3][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[4][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[5][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[6][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[7][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[8][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[9][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[0][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[1][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[2][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[3][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[4][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[5][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[6][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[7][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[8][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed[9][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[0][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[1][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[2][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[3][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[4][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[5][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[6][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[7][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[8][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[9][1]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[0][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[1][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[2][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[3][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[4][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[5][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[6][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[7][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[8][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed[9][0]      ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[0][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[1][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[2][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[3][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[4][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[5][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[6][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[7][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[8][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[9][1]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[0][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[1][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[2][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[3][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[4][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[5][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[6][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[7][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[8][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed[9][0]       ; Stuck at GND due to stuck port data_in               ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre[0..3]           ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre[0..3]           ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state~10              ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state~11              ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state~12              ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state~10           ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state~11           ; Lost fanout                                          ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state~12           ; Lost fanout                                          ;
+; StepperDrv8825:stepper_motor|div_cnt[0]                                       ; Merged with mouse_tick_cnt[0]                        ;
+; StepperDrv8825:stepper_motor|div_cnt[1]                                       ; Merged with mouse_tick_cnt[1]                        ;
+; Total Number of Removed Registers = 120                                       ;                                                      ;
++-------------------------------------------------------------------------------+------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                      ;
++------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------+
+; Register name                                                    ; Reason for Removal        ; Registers Removed due to This Register                            ;
++------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------+
+; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre[2] ; Lost Fanouts              ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre[0], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre[3], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre[1], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre[1], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre[0], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre[2], ;
+;                                                                  ;                           ; BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre[3]  ;
+; mouse_report_dy[1]                                               ; Stuck at GND              ; MousePointerCore:mouse_core|o_mouse_y[9]                          ;
+;                                                                  ; due to stuck port data_in ;                                                                   ;
++------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1801  ;
+; Number of registers using Synchronous Clear  ; 53    ;
+; Number of registers using Synchronous Load   ; 234   ;
+; Number of registers using Asynchronous Clear ; 1201  ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1666  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                     ;
++------------------------------------------------------------------------+---------+
+; Inverted Register                                                      ; Fan out ;
++------------------------------------------------------------------------+---------+
+; MousePointerCore:mouse_core|o_mouse_x[6]                               ; 6       ;
+; MousePointerCore:mouse_core|o_mouse_x[8]                               ; 6       ;
+; MousePointerCore:mouse_core|o_mouse_y[4]                               ; 7       ;
+; MousePointerCore:mouse_core|o_mouse_y[5]                               ; 6       ;
+; MousePointerCore:mouse_core|o_mouse_y[6]                               ; 6       ;
+; MousePointerCore:mouse_core|o_mouse_y[7]                               ; 6       ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_ce_n ; 2       ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_oe_n ; 2       ;
+; BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|o_sram_we_n ; 2       ;
+; Total number of inverted registers = 9                                 ;         ;
++------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------+
+; 3:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |DE2_115|MousePointerCore:mouse_core|o_mouse_x[9]                                   ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |DE2_115|MousePointerCore:mouse_core|o_mouse_y[9]                                   ;
+; 3:1                ; 100 bits  ; 200 LEs       ; 100 LEs              ; 100 LEs                ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|solution_latched[84]                          ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|timeout_cnt[16]    ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|idx[2]          ;
+; 8:1                ; 100 bits  ; 500 LEs       ; 0 LEs                ; 500 LEs                ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|solution_board[68] ;
+; 14:1               ; 7 bits    ; 63 LEs        ; 14 LEs               ; 49 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|idx[4]             ;
+; 11:1               ; 3 bits    ; 21 LEs        ; 6 LEs                ; 15 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r[1]               ;
+; 11:1               ; 3 bits    ; 21 LEs        ; 9 LEs                ; 12 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c[2]               ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[9][5] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[8][2] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[7][6] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[6][1] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[5][3] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[4][3] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[3][3] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[2][1] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[1][3] ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_visited[0][6] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |DE2_115|MousePointerCore:mouse_core|o_mouse_x[8]                                   ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |DE2_115|MousePointerCore:mouse_core|o_mouse_y[6]                                   ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux27              ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux27              ;
+; 3:1                ; 13 bits   ; 26 LEs        ; 26 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux27              ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_total         ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|c_pre              ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|r_pre              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |DE2_115|VGA_B                                                                      ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|area_fixed         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|row_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|col_fixed          ;
+; 10:1               ; 6 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux18              ;
+; 10:1               ; 6 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux21              ;
+; 10:1               ; 20 bits   ; 120 LEs       ; 120 LEs              ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux32              ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux60              ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux63              ;
+; 10:1               ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux55              ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux27              ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|Selector415     ;
+; 128:1              ; 4 bits    ; 340 LEs       ; 264 LEs              ; 76 LEs                 ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|Mux0              ;
+; 100:1              ; 4 bits    ; 264 LEs       ; 264 LEs              ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux3               ;
+; 100:1              ; 6 bits    ; 396 LEs       ; 396 LEs              ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux69              ;
+; 11:1               ; 5 bits    ; 35 LEs        ; 35 LEs               ; 0 LEs                  ; No         ; |DE2_115|VGA_B                                                                      ;
+; 11:1               ; 13 bits   ; 91 LEs        ; 91 LEs               ; 0 LEs                  ; No         ; |DE2_115|VGA_B                                                                      ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 8 LEs                ; 6 LEs                  ; No         ; |DE2_115|VGA_G                                                                      ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Mux27              ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|Selector2          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Debounce:key1_debounce ;
++----------------+--------+-------------------------------------------+
+; Parameter Name ; Value  ; Type                                      ;
++----------------+--------+-------------------------------------------+
+; CNT_N          ; 500000 ; Signed Integer                            ;
++----------------+--------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Debounce:key2_debounce ;
++----------------+--------+-------------------------------------------+
+; Parameter Name ; Value  ; Type                                      ;
++----------------+--------+-------------------------------------------+
+; CNT_N          ; 500000 ; Signed Integer                            ;
++----------------+--------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver ;
++-------------------+----------------------------------+-----------------------------------------------+
+; Parameter Name    ; Value                            ; Type                                          ;
++-------------------+----------------------------------+-----------------------------------------------+
+; MAX_SEARCH_CYCLES ; 00000010111110101111000010000000 ; Unsigned Binary                               ;
++-------------------+----------------------------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: StepperDrv8825:stepper_motor ;
++--------------------+-------+----------------------------------------------+
+; Parameter Name     ; Value ; Type                                         ;
++--------------------+-------+----------------------------------------------+
+; HALF_PERIOD_CYCLES ; 2500  ; Signed Integer                               ;
+; DIR_LEVEL          ; 1     ; Unsigned Binary                              ;
+; MICROSTEP_MODE     ; 101   ; Unsigned Binary                              ;
++--------------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0 ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                                            ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                                                                         ;
+; LPM_WIDTHD             ; 6              ; Untyped                                                                         ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                                         ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                                         ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                                         ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                                         ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                                         ;
+; CBXI_PARAMETER         ; lpm_divide_uim ; Untyped                                                                         ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                                         ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                                         ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                                      ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                                    ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                                    ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                                  ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1 ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                                            ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                                                                         ;
+; LPM_WIDTHD             ; 6              ; Untyped                                                                         ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                                         ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                                         ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                                         ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                                         ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                                         ;
+; CBXI_PARAMETER         ; lpm_divide_uim ; Untyped                                                                         ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                                         ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                                         ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                                      ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                                    ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                                    ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                                  ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer"                                                                                              ;
++-----------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type  ; Severity ; Details                                                                                                                                      ;
++-----------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; i_mus_show      ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_mus_busy      ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_mus_done      ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_mus_too_large ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_mus_mask      ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_next_pressed  ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; i_no_mark_board ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
++-----------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver" ;
++-------------+-------+----------+----------------------------------------------------+
+; Port        ; Type  ; Severity ; Details                                            ;
++-------------+-------+----------+----------------------------------------------------+
+; rule_mask   ; Input ; Info     ; Stuck at VCC                                       ;
+; player_cows ; Input ; Info     ; Stuck at GND                                       ;
++-------------+-------+----------+----------------------------------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "Debounce:key2_debounce"       ;
++-------------+--------+----------+------------------------+
+; Port        ; Type   ; Severity ; Details                ;
++-------------+--------+----------+------------------------+
+; o_debounced ; Output ; Info     ; Explicitly unconnected ;
+; o_pos       ; Output ; Info     ; Explicitly unconnected ;
++-------------+--------+----------+------------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "Debounce:key1_debounce"       ;
++-------------+--------+----------+------------------------+
+; Port        ; Type   ; Severity ; Details                ;
++-------------+--------+----------+------------------------+
+; o_debounced ; Output ; Info     ; Explicitly unconnected ;
+; o_pos       ; Output ; Info     ; Explicitly unconnected ;
++-------------+--------+----------+------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 480                         ;
+; cycloneiii_ff         ; 1801                        ;
+;     CLR               ; 96                          ;
+;     CLR SCLR          ; 1                           ;
+;     CLR SLD           ; 38                          ;
+;     ENA               ; 372                         ;
+;     ENA CLR           ; 1046                        ;
+;     ENA CLR SCLR      ; 20                          ;
+;     ENA SCLR          ; 32                          ;
+;     ENA SLD           ; 196                         ;
+; cycloneiii_io_obuf    ; 141                         ;
+; cycloneiii_lcell_comb ; 4784                        ;
+;     arith             ; 380                         ;
+;         2 data inputs ; 247                         ;
+;         3 data inputs ; 133                         ;
+;     normal            ; 4404                        ;
+;         0 data inputs ; 15                          ;
+;         1 data inputs ; 32                          ;
+;         2 data inputs ; 522                         ;
+;         3 data inputs ; 659                         ;
+;         4 data inputs ; 3176                        ;
+;                       ;                             ;
+; Max LUT depth         ; 26.50                       ;
+; Average LUT depth     ; 12.66                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:21     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 15.0.0 Build 145 04/22/2015 SJ Full Version
+    Info: Processing started: Mon Jun 15 03:42:00 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Bullpen_trytry -c DE2_115
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file de2_115.sv
+    Info (12023): Found entity 1: DE2_115
+Info (12021): Found 1 design units, including 1 entities, in source file debounce.sv
+    Info (12023): Found entity 1: Debounce
+Info (12021): Found 1 design units, including 1 entities, in source file bullpenmaprom.sv
+    Info (12023): Found entity 1: BullpenMapRom
+Info (12021): Found 1 design units, including 1 entities, in source file bullpensrammapstore.sv
+    Info (12023): Found entity 1: BullpenSramMapStore
+Info (12021): Found 1 design units, including 1 entities, in source file vgasync.sv
+    Info (12023): Found entity 1: VgaSync
+Info (12021): Found 1 design units, including 1 entities, in source file bullpenvgarenderer.sv
+    Info (12023): Found entity 1: BullpenVgaRenderer
+Info (12021): Found 1 design units, including 1 entities, in source file bullpenfpgacore.sv
+    Info (12023): Found entity 1: BullpenFpgaCore
+Info (12021): Found 1 design units, including 1 entities, in source file stepperdrv8825.sv
+    Info (12023): Found entity 1: StepperDrv8825
+Info (12021): Found 1 design units, including 1 entities, in source file /users/dclab/desktop/mus_gogo_000000000006130613/01_rtl/bullpen_masked_solver.v
+    Info (12023): Found entity 1: MaskedBullpenSolver
+Info (12021): Found 1 design units, including 1 entities, in source file sevenhexdecoder.sv
+    Info (12023): Found entity 1: SevenHexDecoder
+Info (12021): Found 1 design units, including 1 entities, in source file mousepointercore.sv
+    Info (12023): Found entity 1: MousePointerCore
+Info (12021): Found 1 design units, including 1 entities, in source file de2_115_mousecheck.sv
+    Info (12023): Found entity 1: DE2_115_MouseCheck
+Info (12021): Found 1 design units, including 1 entities, in source file mousevgacheckrenderer.sv
+    Info (12023): Found entity 1: MouseVgaCheckRenderer
+Info (12127): Elaborating entity "DE2_115" for the top level hierarchy
+Info (12128): Elaborating entity "Debounce" for hierarchy "Debounce:key1_debounce"
+Warning (10230): Verilog HDL assignment warning at Debounce.sv(23): truncated value with size 32 to match size of target (19)
+Warning (10230): Verilog HDL assignment warning at Debounce.sv(25): truncated value with size 32 to match size of target (19)
+Info (12128): Elaborating entity "VgaSync" for hierarchy "VgaSync:vga_sync"
+Info (12128): Elaborating entity "BullpenFpgaCore" for hierarchy "BullpenFpgaCore:bullpen_core"
+Info (12128): Elaborating entity "BullpenSramMapStore" for hierarchy "BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store"
+Info (12128): Elaborating entity "BullpenMapRom" for hierarchy "BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|BullpenMapRom:map_rom"
+Info (12128): Elaborating entity "MaskedBullpenSolver" for hierarchy "BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver"
+Warning (10027): Verilog HDL or VHDL warning at the bullpen_masked_solver.v(70): index expression is not wide enough to address all of the elements in the array
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(145): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(146): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(147): truncated value with size 32 to match size of target (2)
+Warning (10027): Verilog HDL or VHDL warning at the bullpen_masked_solver.v(150): index expression is not wide enough to address all of the elements in the array
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(157): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(158): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(189): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(190): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(191): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(191): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(196): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(197): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(198): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(198): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(207): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(208): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(209): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(210): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(216): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(229): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(230): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(231): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(232): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(237): truncated value with size 32 to match size of target (7)
+Warning (10230): Verilog HDL assignment warning at bullpen_masked_solver.v(253): truncated value with size 32 to match size of target (7)
+Info (12128): Elaborating entity "BullpenVgaRenderer" for hierarchy "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer"
+Warning (10230): Verilog HDL assignment warning at BullpenVgaRenderer.sv(71): truncated value with size 10 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at BullpenVgaRenderer.sv(72): truncated value with size 10 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at BullpenVgaRenderer.sv(173): truncated value with size 32 to match size of target (4)
+Info (10264): Verilog HDL Case Statement information at BullpenVgaRenderer.sv(188): all case item expressions in this case statement are onehot
+Info (12128): Elaborating entity "MousePointerCore" for hierarchy "MousePointerCore:mouse_core"
+Info (12128): Elaborating entity "MouseVgaCheckRenderer" for hierarchy "MouseVgaCheckRenderer:mouse_renderer"
+Info (12128): Elaborating entity "StepperDrv8825" for hierarchy "StepperDrv8825:stepper_motor"
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|Div0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|Div1"
+Info (12130): Elaborated megafunction instantiation "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0"
+Info (12133): Instantiated megafunction "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "6"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_uim.tdf
+    Info (12023): Found entity 1: lpm_divide_uim
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_mlh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_mlh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_07f.tdf
+    Info (12023): Found entity 1: alt_u_div_07f
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_7pc.tdf
+    Info (12023): Found entity 1: add_sub_7pc
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_8pc.tdf
+    Info (12023): Found entity 1: add_sub_8pc
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13034): The following nodes have both tri-state and non-tri-state drivers
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[0]" and its non-tri-state driver.
+Warning (13032): The following tri-state nodes are fed by constants
+    Warning (13033): The pin "GPIO[1]" is fed by VCC
+    Warning (13033): The pin "GPIO[2]" is fed by GND
+    Warning (13033): The pin "GPIO[3]" is fed by VCC
+    Warning (13033): The pin "GPIO[4]" is fed by VCC
+    Warning (13033): The pin "GPIO[5]" is fed by VCC
+    Warning (13033): The pin "GPIO[6]" is fed by GND
+    Warning (13033): The pin "GPIO[7]" is fed by VCC
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13009): TRI or OPNDRN buffers permanently enabled
+    Warning (13010): Node "GPIO[0]~synth"
+    Warning (13010): Node "GPIO[1]~synth"
+    Warning (13010): Node "GPIO[3]~synth"
+    Warning (13010): Node "GPIO[4]~synth"
+    Warning (13010): Node "GPIO[5]~synth"
+    Warning (13010): Node "GPIO[7]~synth"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "SMA_CLKOUT" is stuck at GND
+    Warning (13410): Pin "LEDG[6]" is stuck at GND
+    Warning (13410): Pin "LEDG[7]" is stuck at GND
+    Warning (13410): Pin "LEDG[8]" is stuck at GND
+    Warning (13410): Pin "HEX0[0]" is stuck at VCC
+    Warning (13410): Pin "HEX0[1]" is stuck at VCC
+    Warning (13410): Pin "HEX0[2]" is stuck at VCC
+    Warning (13410): Pin "HEX0[3]" is stuck at VCC
+    Warning (13410): Pin "HEX0[4]" is stuck at VCC
+    Warning (13410): Pin "HEX0[5]" is stuck at VCC
+    Warning (13410): Pin "HEX0[6]" is stuck at VCC
+    Warning (13410): Pin "HEX1[0]" is stuck at VCC
+    Warning (13410): Pin "HEX1[1]" is stuck at VCC
+    Warning (13410): Pin "HEX1[2]" is stuck at VCC
+    Warning (13410): Pin "HEX1[3]" is stuck at VCC
+    Warning (13410): Pin "HEX1[4]" is stuck at VCC
+    Warning (13410): Pin "HEX1[5]" is stuck at VCC
+    Warning (13410): Pin "HEX1[6]" is stuck at VCC
+    Warning (13410): Pin "HEX2[0]" is stuck at VCC
+    Warning (13410): Pin "HEX2[1]" is stuck at VCC
+    Warning (13410): Pin "HEX2[2]" is stuck at VCC
+    Warning (13410): Pin "HEX2[3]" is stuck at VCC
+    Warning (13410): Pin "HEX2[4]" is stuck at VCC
+    Warning (13410): Pin "HEX2[5]" is stuck at VCC
+    Warning (13410): Pin "HEX2[6]" is stuck at VCC
+    Warning (13410): Pin "HEX3[0]" is stuck at VCC
+    Warning (13410): Pin "HEX3[1]" is stuck at VCC
+    Warning (13410): Pin "HEX3[2]" is stuck at VCC
+    Warning (13410): Pin "HEX3[3]" is stuck at VCC
+    Warning (13410): Pin "HEX3[4]" is stuck at VCC
+    Warning (13410): Pin "HEX3[5]" is stuck at VCC
+    Warning (13410): Pin "HEX3[6]" is stuck at VCC
+    Warning (13410): Pin "HEX4[0]" is stuck at VCC
+    Warning (13410): Pin "HEX4[1]" is stuck at VCC
+    Warning (13410): Pin "HEX4[2]" is stuck at VCC
+    Warning (13410): Pin "HEX4[3]" is stuck at VCC
+    Warning (13410): Pin "HEX4[4]" is stuck at VCC
+    Warning (13410): Pin "HEX4[5]" is stuck at VCC
+    Warning (13410): Pin "HEX4[6]" is stuck at VCC
+    Warning (13410): Pin "HEX5[0]" is stuck at VCC
+    Warning (13410): Pin "HEX5[1]" is stuck at VCC
+    Warning (13410): Pin "HEX5[2]" is stuck at VCC
+    Warning (13410): Pin "HEX5[3]" is stuck at VCC
+    Warning (13410): Pin "HEX5[4]" is stuck at VCC
+    Warning (13410): Pin "HEX5[5]" is stuck at VCC
+    Warning (13410): Pin "HEX5[6]" is stuck at VCC
+    Warning (13410): Pin "HEX6[0]" is stuck at VCC
+    Warning (13410): Pin "HEX6[1]" is stuck at VCC
+    Warning (13410): Pin "HEX6[2]" is stuck at VCC
+    Warning (13410): Pin "HEX6[3]" is stuck at VCC
+    Warning (13410): Pin "HEX6[4]" is stuck at VCC
+    Warning (13410): Pin "HEX6[5]" is stuck at VCC
+    Warning (13410): Pin "HEX6[6]" is stuck at VCC
+    Warning (13410): Pin "HEX7[0]" is stuck at VCC
+    Warning (13410): Pin "HEX7[1]" is stuck at VCC
+    Warning (13410): Pin "HEX7[2]" is stuck at VCC
+    Warning (13410): Pin "HEX7[3]" is stuck at VCC
+    Warning (13410): Pin "HEX7[4]" is stuck at VCC
+    Warning (13410): Pin "HEX7[5]" is stuck at VCC
+    Warning (13410): Pin "HEX7[6]" is stuck at VCC
+    Warning (13410): Pin "LCD_BLON" is stuck at GND
+    Warning (13410): Pin "LCD_EN" is stuck at GND
+    Warning (13410): Pin "LCD_ON" is stuck at GND
+    Warning (13410): Pin "LCD_RS" is stuck at GND
+    Warning (13410): Pin "LCD_RW" is stuck at VCC
+    Warning (13410): Pin "UART_CTS" is stuck at GND
+    Warning (13410): Pin "UART_TXD" is stuck at VCC
+    Warning (13410): Pin "SD_CLK" is stuck at GND
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND
+    Warning (13410): Pin "AUD_DACDAT" is stuck at GND
+    Warning (13410): Pin "AUD_XCK" is stuck at GND
+    Warning (13410): Pin "EEP_I2C_SCLK" is stuck at VCC
+    Warning (13410): Pin "I2C_SCLK" is stuck at VCC
+    Warning (13410): Pin "ENET0_GTX_CLK" is stuck at GND
+    Warning (13410): Pin "ENET0_MDC" is stuck at GND
+    Warning (13410): Pin "ENET0_RST_N" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_DATA[0]" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_DATA[1]" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_DATA[2]" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_DATA[3]" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_EN" is stuck at GND
+    Warning (13410): Pin "ENET0_TX_ER" is stuck at GND
+    Warning (13410): Pin "ENET1_GTX_CLK" is stuck at GND
+    Warning (13410): Pin "ENET1_MDC" is stuck at GND
+    Warning (13410): Pin "ENET1_RST_N" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_DATA[0]" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_DATA[1]" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_DATA[2]" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_DATA[3]" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_EN" is stuck at GND
+    Warning (13410): Pin "ENET1_TX_ER" is stuck at GND
+    Warning (13410): Pin "TD_RESET_N" is stuck at GND
+    Warning (13410): Pin "OTG_ADDR[0]" is stuck at GND
+    Warning (13410): Pin "OTG_ADDR[1]" is stuck at GND
+    Warning (13410): Pin "OTG_CS_N" is stuck at VCC
+    Warning (13410): Pin "OTG_WR_N" is stuck at VCC
+    Warning (13410): Pin "OTG_RD_N" is stuck at VCC
+    Warning (13410): Pin "OTG_RST_N" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[0]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[1]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[2]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[3]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[4]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[5]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[6]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[7]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[8]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[9]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[10]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[11]" is stuck at GND
+    Warning (13410): Pin "DRAM_ADDR[12]" is stuck at GND
+    Warning (13410): Pin "DRAM_BA[0]" is stuck at GND
+    Warning (13410): Pin "DRAM_BA[1]" is stuck at GND
+    Warning (13410): Pin "DRAM_CAS_N" is stuck at VCC
+    Warning (13410): Pin "DRAM_CKE" is stuck at GND
+    Warning (13410): Pin "DRAM_CLK" is stuck at GND
+    Warning (13410): Pin "DRAM_CS_N" is stuck at VCC
+    Warning (13410): Pin "DRAM_DQM[0]" is stuck at VCC
+    Warning (13410): Pin "DRAM_DQM[1]" is stuck at VCC
+    Warning (13410): Pin "DRAM_DQM[2]" is stuck at VCC
+    Warning (13410): Pin "DRAM_DQM[3]" is stuck at VCC
+    Warning (13410): Pin "DRAM_RAS_N" is stuck at VCC
+    Warning (13410): Pin "DRAM_WE_N" is stuck at VCC
+    Warning (13410): Pin "SRAM_ADDR[7]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[8]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[9]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[10]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[11]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[12]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[13]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[14]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[15]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[16]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[17]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[18]" is stuck at GND
+    Warning (13410): Pin "SRAM_ADDR[19]" is stuck at GND
+    Warning (13410): Pin "SRAM_LB_N" is stuck at GND
+    Warning (13410): Pin "SRAM_UB_N" is stuck at VCC
+    Warning (13410): Pin "FL_ADDR[0]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[1]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[2]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[3]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[4]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[5]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[6]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[7]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[8]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[9]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[10]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[11]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[12]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[13]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[14]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[15]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[16]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[17]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[18]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[19]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[20]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[21]" is stuck at GND
+    Warning (13410): Pin "FL_ADDR[22]" is stuck at GND
+    Warning (13410): Pin "FL_CE_N" is stuck at VCC
+    Warning (13410): Pin "FL_OE_N" is stuck at VCC
+    Warning (13410): Pin "FL_RST_N" is stuck at VCC
+    Warning (13410): Pin "FL_WE_N" is stuck at VCC
+    Warning (13410): Pin "FL_WP_N" is stuck at VCC
+    Warning (13410): Pin "HSMC_CLKOUT_P1" is stuck at GND
+    Warning (13410): Pin "HSMC_CLKOUT_P2" is stuck at GND
+    Warning (13410): Pin "HSMC_CLKOUT0" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[0]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[1]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[2]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[3]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[4]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[5]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[6]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[7]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[8]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[9]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[10]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[11]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[12]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[13]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[14]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[15]" is stuck at GND
+    Warning (13410): Pin "HSMC_TX_D_P[16]" is stuck at GND
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 14 registers lost all their fanouts during netlist optimizations.
+Info (17016): Found the following redundant logic cells in design
+    Info (17048): Logic cell "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div1|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_07f:divider|add_sub_6_result_int[0]~14"
+    Info (17048): Logic cell "BullpenFpgaCore:bullpen_core|BullpenVgaRenderer:renderer|lpm_divide:Div0|lpm_divide_uim:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_07f:divider|add_sub_6_result_int[0]~14"
+Info (144001): Generated suppressed messages file C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/output_files/DE2_115.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 80 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "CLOCK2_50"
+    Warning (15610): No output dependent on input pin "CLOCK3_50"
+    Warning (15610): No output dependent on input pin "ENETCLK_25"
+    Warning (15610): No output dependent on input pin "SMA_CLKIN"
+    Warning (15610): No output dependent on input pin "KEY[3]"
+    Warning (15610): No output dependent on input pin "SW[5]"
+    Warning (15610): No output dependent on input pin "SW[6]"
+    Warning (15610): No output dependent on input pin "SW[7]"
+    Warning (15610): No output dependent on input pin "SW[8]"
+    Warning (15610): No output dependent on input pin "SW[9]"
+    Warning (15610): No output dependent on input pin "SW[10]"
+    Warning (15610): No output dependent on input pin "SW[11]"
+    Warning (15610): No output dependent on input pin "SW[12]"
+    Warning (15610): No output dependent on input pin "SW[13]"
+    Warning (15610): No output dependent on input pin "SW[14]"
+    Warning (15610): No output dependent on input pin "SW[15]"
+    Warning (15610): No output dependent on input pin "SW[16]"
+    Warning (15610): No output dependent on input pin "UART_RTS"
+    Warning (15610): No output dependent on input pin "UART_RXD"
+    Warning (15610): No output dependent on input pin "SD_WP_N"
+    Warning (15610): No output dependent on input pin "AUD_ADCDAT"
+    Warning (15610): No output dependent on input pin "ENET0_INT_N"
+    Warning (15610): No output dependent on input pin "ENET0_MDIO"
+    Warning (15610): No output dependent on input pin "ENET0_RX_CLK"
+    Warning (15610): No output dependent on input pin "ENET0_RX_COL"
+    Warning (15610): No output dependent on input pin "ENET0_RX_CRS"
+    Warning (15610): No output dependent on input pin "ENET0_RX_DATA[0]"
+    Warning (15610): No output dependent on input pin "ENET0_RX_DATA[1]"
+    Warning (15610): No output dependent on input pin "ENET0_RX_DATA[2]"
+    Warning (15610): No output dependent on input pin "ENET0_RX_DATA[3]"
+    Warning (15610): No output dependent on input pin "ENET0_RX_DV"
+    Warning (15610): No output dependent on input pin "ENET0_RX_ER"
+    Warning (15610): No output dependent on input pin "ENET0_TX_CLK"
+    Warning (15610): No output dependent on input pin "ENET0_LINK100"
+    Warning (15610): No output dependent on input pin "ENET1_INT_N"
+    Warning (15610): No output dependent on input pin "ENET1_MDIO"
+    Warning (15610): No output dependent on input pin "ENET1_RX_CLK"
+    Warning (15610): No output dependent on input pin "ENET1_RX_COL"
+    Warning (15610): No output dependent on input pin "ENET1_RX_CRS"
+    Warning (15610): No output dependent on input pin "ENET1_RX_DATA[0]"
+    Warning (15610): No output dependent on input pin "ENET1_RX_DATA[1]"
+    Warning (15610): No output dependent on input pin "ENET1_RX_DATA[2]"
+    Warning (15610): No output dependent on input pin "ENET1_RX_DATA[3]"
+    Warning (15610): No output dependent on input pin "ENET1_RX_DV"
+    Warning (15610): No output dependent on input pin "ENET1_RX_ER"
+    Warning (15610): No output dependent on input pin "ENET1_TX_CLK"
+    Warning (15610): No output dependent on input pin "ENET1_LINK100"
+    Warning (15610): No output dependent on input pin "TD_CLK27"
+    Warning (15610): No output dependent on input pin "TD_DATA[0]"
+    Warning (15610): No output dependent on input pin "TD_DATA[1]"
+    Warning (15610): No output dependent on input pin "TD_DATA[2]"
+    Warning (15610): No output dependent on input pin "TD_DATA[3]"
+    Warning (15610): No output dependent on input pin "TD_DATA[4]"
+    Warning (15610): No output dependent on input pin "TD_DATA[5]"
+    Warning (15610): No output dependent on input pin "TD_DATA[6]"
+    Warning (15610): No output dependent on input pin "TD_DATA[7]"
+    Warning (15610): No output dependent on input pin "TD_HS"
+    Warning (15610): No output dependent on input pin "TD_VS"
+    Warning (15610): No output dependent on input pin "IRDA_RXD"
+    Warning (15610): No output dependent on input pin "FL_RY"
+    Warning (15610): No output dependent on input pin "HSMC_CLKIN_P1"
+    Warning (15610): No output dependent on input pin "HSMC_CLKIN_P2"
+    Warning (15610): No output dependent on input pin "HSMC_CLKIN0"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[0]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[1]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[2]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[3]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[4]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[5]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[6]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[7]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[8]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[9]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[10]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[11]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[12]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[13]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[14]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[15]"
+    Warning (15610): No output dependent on input pin "HSMC_RX_D_P[16]"
+Info (21057): Implemented 6247 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 91 input pins
+    Info (21059): Implemented 248 output pins
+    Info (21060): Implemented 141 bidirectional pins
+    Info (21061): Implemented 5767 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 317 warnings
+    Info: Peak virtual memory: 4942 megabytes
+    Info: Processing ended: Mon Jun 15 03:42:33 2026
+    Info: Elapsed time: 00:00:33
+    Info: Total CPU time (on all processors): 00:00:40
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/DCLAB/Desktop/MUS_GOGO_000000000006130613/01_RTL/DE2_115/output_files/DE2_115.map.smsg.
+
+

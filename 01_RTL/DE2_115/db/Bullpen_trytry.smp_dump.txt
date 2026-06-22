@@ -1,0 +1,18 @@
+
+State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|MaskedBullpenSolver:solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 1 0 1 
+state.S_DFS 0 0 1 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 1 
+state.S_DONE 1 0 0 0 0 1 
+
+State Machine - |DE2_115|BullpenFpgaCore:bullpen_core|BullpenSramMapStore:map_store|state
+Name state.S_READ_DONE state.S_READ_CAP state.S_READ_HOLD state.S_READ_SETUP state.S_IDLE state.S_INIT_WRITE 
+state.S_INIT_WRITE 0 0 0 0 0 0 
+state.S_IDLE 0 0 0 0 1 1 
+state.S_READ_SETUP 0 0 0 1 0 1 
+state.S_READ_HOLD 0 0 1 0 0 1 
+state.S_READ_CAP 0 1 0 0 0 1 
+state.S_READ_DONE 1 0 0 0 0 1 

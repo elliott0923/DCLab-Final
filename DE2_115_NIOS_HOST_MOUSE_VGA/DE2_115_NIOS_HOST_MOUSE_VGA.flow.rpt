@@ -1,0 +1,136 @@
+Flow report for DE2_115_NIOS_HOST_MOUSE_VGA
+Thu Jun 18 02:36:59 2026
+Quartus II 64-Bit Version 15.0.0 Build 145 04/22/2015 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+  8. Flow Messages
+  9. Flow Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2015 Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus II License Agreement,
+the Altera MegaCore Function License Agreement, or other 
+applicable license agreement, including, without limitation, 
+that your use is for the sole purpose of programming logic 
+devices manufactured by Altera and sold by Altera or its 
+authorized distributors.  Please refer to the applicable 
+agreement for further details.
+
+
+
++----------------------------------------------------------------------------------+
+; Flow Summary                                                                     ;
++------------------------------------+---------------------------------------------+
+; Flow Status                        ; Successful - Thu Jun 18 02:35:50 2026       ;
+; Quartus II 64-Bit Version          ; 15.0.0 Build 145 04/22/2015 SJ Full Version ;
+; Revision Name                      ; DE2_115_NIOS_HOST_MOUSE_VGA                 ;
+; Top-level Entity Name              ; DE2_115_NIOS_HOST_MOUSE_VGA                 ;
+; Family                             ; Cyclone IV E                                ;
+; Device                             ; EP4CE115F29C7                               ;
+; Timing Models                      ; Final                                       ;
+; Total logic elements               ; 105,939 / 114,480 ( 93 % )                  ;
+;     Total combinational functions  ; 102,815 / 114,480 ( 90 % )                  ;
+;     Dedicated logic registers      ; 26,005 / 114,480 ( 23 % )                   ;
+; Total registers                    ; 26124                                       ;
+; Total pins                         ; 518 / 529 ( 98 % )                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 72,896 / 3,981,312 ( 2 % )                  ;
+; Embedded Multiplier 9-bit elements ; 4 / 532 ( < 1 % )                           ;
+; Total PLLs                         ; 1 / 4 ( 25 % )                              ;
++------------------------------------+---------------------------------------------+
+
+
++-------------------------------------------------+
+; Flow Settings                                   ;
++-------------------+-----------------------------+
+; Option            ; Setting                     ;
++-------------------+-----------------------------+
+; Start date & time ; 06/18/2026 02:03:36         ;
+; Main task         ; Compilation                 ;
+; Revision Name     ; DE2_115_NIOS_HOST_MOUSE_VGA ;
++-------------------+-----------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                                              ;
++-------------------------------------+---------------------------------------------------------------------------------------------+---------------+--------------+------------+
+; Assignment Name                     ; Value                                                                                       ; Default Value ; Entity Name  ; Section Id ;
++-------------------------------------+---------------------------------------------------------------------------------------------+---------------+--------------+------------+
+; COMPILER_SIGNATURE_ID               ; 5334176997763.178171941617580                                                               ; --            ; --           ; --         ;
+; MAX_CORE_JUNCTION_TEMP              ; 85                                                                                          ; --            ; --           ; --         ;
+; MIN_CORE_JUNCTION_TEMP              ; 0                                                                                           ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/svn/DE2_115_GOLDEN_TOP/DE2_115_GOLDEN_TOP.dpf                                            ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/Document/de2c4/DE2_115_GOLDEN_TOP/DE2_115_GOLDEN_TOP.dpf                                 ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/Projects/DE2C4/trunk/test/DE2_115_GOLDEN_TOP/DE2_115_GOLDEN_TOP.dpf                      ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/Document/de2c4/de2_115_golden_top/DE2_115_GOLDEN_TOP.dpf                                 ; --            ; --           ; --         ;
+; MISC_FILE                           ; E:/SVN/DE2_115/trunk/test/de2_115_golden_top/DE2_115_GOLDEN_TOP.dpf                         ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/Home/User/Desktop/top_tool/top_tool/old/DE2_115_GOLDEN_TOP.dpf                           ; --            ; --           ; --         ;
+; MISC_FILE                           ; D:/SVN/DE2_115_CYPRESS/DEV/peli/DE2_115_NIOS_HOST_MOUSE_VGA/DE2_115_NIOS_HOST_MOUSE_VGA.dpf ; --            ; --           ; --         ;
+; MISC_FILE                           ; DE2_115_SOPC/synthesis/../../DE2_115_SOPC.sopcinfo                                          ; --            ; --           ; --         ;
+; MISC_FILE                           ; DE2_115_SOPC/synthesis/../../DE2_115_SOPC.qsys                                              ; --            ; --           ; --         ;
+; NUM_PARALLEL_PROCESSORS             ; 2                                                                                           ; --            ; --           ; --         ;
+; PARTITION_COLOR                     ; 16764057                                                                                    ; --            ; --           ; Top        ;
+; PARTITION_FITTER_PRESERVATION_LEVEL ; PLACEMENT_AND_ROUTING                                                                       ; --            ; --           ; Top        ;
+; PARTITION_NETLIST_TYPE              ; SOURCE                                                                                      ; --            ; --           ; Top        ;
+; POWER_BOARD_THERMAL_MODEL           ; None (CONSERVATIVE)                                                                         ; --            ; --           ; --         ;
+; POWER_PRESET_COOLING_SOLUTION       ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW                                                       ; --            ; --           ; --         ;
+; SLD_INFO                            ; QSYS_NAME DE2_115_SOPC HAS_SOPCINFO 1 GENERATION_ID 1354258592                              ; --            ; DE2_115_SOPC ; --         ;
+; SMART_RECOMPILE                     ; On                                                                                          ; Off           ; --           ; --         ;
++-------------------------------------+---------------------------------------------------------------------------------------------+---------------+--------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                             ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis      ; 00:09:59     ; 1.0                     ; 5827 MB             ; 00:10:13                           ;
+; Fitter                    ; 00:21:36     ; 1.6                     ; 6837 MB             ; 00:30:50                           ;
+; Assembler                 ; 00:00:13     ; 1.0                     ; 5052 MB             ; 00:00:08                           ;
+; TimeQuest Timing Analyzer ; 00:01:07     ; 1.3                     ; 5909 MB             ; 00:01:16                           ;
+; Total                     ; 00:32:55     ; --                      ; --                  ; 00:42:27                           ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++----------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                        ;
++---------------------------+------------------+-----------+------------+----------------+
+; Module Name               ; Machine Hostname ; OS Name   ; OS Version ; Processor type ;
++---------------------------+------------------+-----------+------------+----------------+
+; Analysis & Synthesis      ; DCLAB-GROUP3     ; Windows 7 ; 6.2        ; x86_64         ;
+; Fitter                    ; DCLAB-GROUP3     ; Windows 7 ; 6.2        ; x86_64         ;
+; Assembler                 ; DCLAB-GROUP3     ; Windows 7 ; 6.2        ; x86_64         ;
+; TimeQuest Timing Analyzer ; DCLAB-GROUP3     ; Windows 7 ; 6.2        ; x86_64         ;
++---------------------------+------------------+-----------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off DE2_115_NIOS_HOST_MOUSE_VGA -c DE2_115_NIOS_HOST_MOUSE_VGA
+quartus_fit --read_settings_files=off --write_settings_files=off DE2_115_NIOS_HOST_MOUSE_VGA -c DE2_115_NIOS_HOST_MOUSE_VGA
+quartus_asm --read_settings_files=off --write_settings_files=off DE2_115_NIOS_HOST_MOUSE_VGA -c DE2_115_NIOS_HOST_MOUSE_VGA
+quartus_sta DE2_115_NIOS_HOST_MOUSE_VGA -c DE2_115_NIOS_HOST_MOUSE_VGA
+
+
+

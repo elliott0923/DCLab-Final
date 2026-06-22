@@ -1,0 +1,264 @@
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|solution_best_cost
+Name solution_best_cost.00000000000000000000000000000 
+solution_best_cost.SOL_PATH_INF_COST 0 
+solution_best_cost.00000000000000000000000000000 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|solution_after_dwell_state
+Name solution_after_dwell_state.SOL_PATH_FIND solution_after_dwell_state.SOL_PATH_IDLE solution_after_dwell_state.SOL_PATH_ROUTE_SELECT 
+solution_after_dwell_state.SOL_PATH_IDLE 0 0 0 
+solution_after_dwell_state.SOL_PATH_FIND 1 1 0 
+solution_after_dwell_state.SOL_PATH_ROUTE_SELECT 0 1 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|solution_path_state
+Name solution_path_state.SOL_PATH_ROUTE_SELECT solution_path_state.SOL_PATH_MOVE_BOTH solution_path_state.SOL_PATH_DWELL solution_path_state.SOL_PATH_SELECT solution_path_state.SOL_PATH_FIND solution_path_state.SOL_PATH_WAIT_SOLUTION solution_path_state.SOL_PATH_IDLE 
+solution_path_state.SOL_PATH_IDLE 0 0 0 0 0 0 0 
+solution_path_state.SOL_PATH_WAIT_SOLUTION 0 0 0 0 0 1 1 
+solution_path_state.SOL_PATH_FIND 0 0 0 0 1 0 1 
+solution_path_state.SOL_PATH_SELECT 0 0 0 1 0 0 1 
+solution_path_state.SOL_PATH_DWELL 0 0 1 0 0 0 1 
+solution_path_state.SOL_PATH_MOVE_BOTH 0 1 0 0 0 0 1 
+solution_path_state.SOL_PATH_ROUTE_SELECT 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|stepper_square_state
+Name stepper_square_state.STEPPER_SQ_LEFT stepper_square_state.STEPPER_SQ_WAIT_10_1 stepper_square_state.STEPPER_SQ_DOWN stepper_square_state.STEPPER_SQ_WAIT_10_10 stepper_square_state.STEPPER_SQ_RIGHT stepper_square_state.STEPPER_SQ_WAIT_1_10 stepper_square_state.STEPPER_SQ_UP stepper_square_state.STEPPER_SQ_IDLE stepper_square_state.STEPPER_SQ_WAIT_1_1 
+stepper_square_state.STEPPER_SQ_IDLE 0 0 0 0 0 0 0 0 0 
+stepper_square_state.STEPPER_SQ_UP 0 0 0 0 0 0 1 1 0 
+stepper_square_state.STEPPER_SQ_WAIT_1_10 0 0 0 0 0 1 0 1 0 
+stepper_square_state.STEPPER_SQ_RIGHT 0 0 0 0 1 0 0 1 0 
+stepper_square_state.STEPPER_SQ_WAIT_10_10 0 0 0 1 0 0 0 1 0 
+stepper_square_state.STEPPER_SQ_DOWN 0 0 1 0 0 0 0 1 0 
+stepper_square_state.STEPPER_SQ_WAIT_10_1 0 1 0 0 0 0 0 1 0 
+stepper_square_state.STEPPER_SQ_LEFT 1 0 0 0 0 0 0 1 0 
+stepper_square_state.STEPPER_SQ_WAIT_1_1 0 0 0 0 0 0 0 1 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[15].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[14].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[13].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[12].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[11].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[10].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[9].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[8].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[7].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[6].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[5].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[4].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[3].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[2].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[1].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:gen_mus_solvers[0].mus_solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MusExtractor:mus_extractor|state
+Name state.S_SINGLE_CHECK state.S_SINGLE_SCAN state.S_SINGLE_CLEAR state.S_DONE state.S_EVAL_STORE state.S_EVAL_SCAN state.S_EVAL_CLEAR state.S_SORT_RULES state.S_PROCESS_BATCH state.S_WAIT_BATCH state.S_FILL_BATCH state.S_PRECHECK_WAIT state.S_PRECHECK state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+state.S_PRECHECK 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+state.S_PRECHECK_WAIT 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+state.S_FILL_BATCH 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+state.S_WAIT_BATCH 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+state.S_PROCESS_BATCH 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+state.S_SORT_RULES 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+state.S_EVAL_CLEAR 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+state.S_EVAL_SCAN 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+state.S_EVAL_STORE 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+state.S_DONE 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+state.S_SINGLE_CLEAR 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+state.S_SINGLE_SCAN 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+state.S_SINGLE_CHECK 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|BullpenUsbMouseCore:bullpen_usb_mouse_core|MaskedBullpenSolver:solver|state
+Name state.S_DONE state.S_DFS_RETRY state.S_DFS state.S_ORDER state.S_PRECALC state.S_CLEAR state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 
+state.S_CLEAR 0 0 0 0 0 1 1 
+state.S_PRECALC 0 0 0 0 1 0 1 
+state.S_ORDER 0 0 0 1 0 0 1 
+state.S_DFS 0 0 1 0 0 0 1 
+state.S_DFS_RETRY 0 1 0 0 0 0 1 
+state.S_DONE 1 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|DE2_115_SOPC:DE2_115_SOPC_inst|DE2_115_SOPC_sdram:sdram|m_next
+Name m_next.010000000 m_next.000010000 m_next.000001000 m_next.000000001 
+m_next.000000001 0 0 0 0 
+m_next.000001000 0 0 1 1 
+m_next.000010000 0 1 0 1 
+m_next.010000000 1 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|DE2_115_SOPC:DE2_115_SOPC_inst|DE2_115_SOPC_sdram:sdram|m_state
+Name m_state.100000000 m_state.010000000 m_state.001000000 m_state.000100000 m_state.000010000 m_state.000001000 m_state.000000100 m_state.000000010 m_state.000000001 
+m_state.000000001 0 0 0 0 0 0 0 0 0 
+m_state.000000010 0 0 0 0 0 0 0 1 1 
+m_state.000000100 0 0 0 0 0 0 1 0 1 
+m_state.000001000 0 0 0 0 0 1 0 0 1 
+m_state.000010000 0 0 0 0 1 0 0 0 1 
+m_state.000100000 0 0 0 1 0 0 0 0 1 
+m_state.001000000 0 0 1 0 0 0 0 0 1 
+m_state.010000000 0 1 0 0 0 0 0 0 1 
+m_state.100000000 1 0 0 0 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|DE2_115_SOPC:DE2_115_SOPC_inst|DE2_115_SOPC_sdram:sdram|i_next
+Name i_next.111 i_next.101 i_next.010 i_next.000 
+i_next.000 0 0 0 0 
+i_next.010 0 0 1 1 
+i_next.101 0 1 0 1 
+i_next.111 1 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|DE2_115_SOPC:DE2_115_SOPC_inst|DE2_115_SOPC_sdram:sdram|i_state
+Name i_state.111 i_state.101 i_state.011 i_state.010 i_state.001 i_state.000 
+i_state.000 0 0 0 0 0 0 
+i_state.001 0 0 0 0 1 1 
+i_state.010 0 0 0 1 0 1 
+i_state.011 0 0 1 0 0 1 
+i_state.101 0 1 0 0 0 1 
+i_state.111 1 0 0 0 0 1 
+
+State Machine - |DE2_115_NIOS_HOST_MOUSE_VGA|DE2_115_SOPC:DE2_115_SOPC_inst|DE2_115_SOPC_cpu:cpu|DE2_115_SOPC_cpu_nios2_oci:the_DE2_115_SOPC_cpu_nios2_oci|DE2_115_SOPC_cpu_jtag_debug_module_wrapper:the_DE2_115_SOPC_cpu_jtag_debug_module_wrapper|DE2_115_SOPC_cpu_jtag_debug_module_tck:the_DE2_115_SOPC_cpu_jtag_debug_module_tck|DRsize
+Name DRsize.101 DRsize.100 DRsize.011 DRsize.010 DRsize.001 DRsize.000 
+DRsize.000 0 0 0 0 0 0 
+DRsize.001 0 0 0 0 1 1 
+DRsize.010 0 0 0 1 0 1 
+DRsize.011 0 0 1 0 0 1 
+DRsize.100 0 1 0 0 0 1 
+DRsize.101 1 0 0 0 0 1 

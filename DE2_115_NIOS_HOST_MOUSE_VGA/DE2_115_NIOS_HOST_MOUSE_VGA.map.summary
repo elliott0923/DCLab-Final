@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Jun 18 02:13:41 2026
+Quartus II 64-Bit Version : 15.0.0 Build 145 04/22/2015 SJ Full Version
+Revision Name : DE2_115_NIOS_HOST_MOUSE_VGA
+Top-level Entity Name : DE2_115_NIOS_HOST_MOUSE_VGA
+Family : Cyclone IV E
+Total logic elements : 110,146
+    Total combinational functions : 102,801
+    Dedicated logic registers : 26,164
+Total registers : 26164
+Total pins : 480
+Total virtual pins : 0
+Total memory bits : 72,896
+Embedded Multiplier 9-bit elements : 4
+Total PLLs : 1
